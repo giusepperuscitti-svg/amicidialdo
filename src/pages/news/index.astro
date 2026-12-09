@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const news = (await getCollection('news', ({ data }) => !data.bozza))
+  .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
+const fmt = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base titolo="News">
+  <div class="wrap">
+    <h1>News</h1>
+    <div class="grid">{news.map((n) => (
+      <div class="card"><a href={`/news/${n.id}/`}>
+        {n.data.immagine && <img src={n.data.immagine} alt="" loading="lazy" />}
+        <div class="body"><time datetime={n.data.data.toISOString()}>{fmt(n.data.data)}</time>
+        <h3>{n.data.titolo}</h3>{n.data.sommario && <p>{n.data.sommario}</p>}</div>
+      </a></div>))}
+    </div>
+  </div>
+</Base>

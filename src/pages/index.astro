@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const news = (await getCollection('news', ({ data }) => !data.bozza))
+  .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf()).slice(0, 3);
+const fmt = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base>
+  <section class="hero"><div class="wrap">
+    <h1>Associazione Amici di Aldo</h1>
+    <p>[Una o due frasi sulla missione dell'associazione: chi era Aldo, cosa fate, per chi.]</p>
+  </div></section>
+  <div class="wrap">
+    <h2>Ultime notizie</h2>
+    {news.length === 0 ? <p>Nessuna notizia pubblicata.</p> :
+    <div class="grid">{news.map((n) => (
+      <div class="card"><a href={`/news/${n.id}/`}>
+        {n.data.immagine && <img src={n.data.immagine} alt="" loading="lazy" />}
+        <div class="body"><time datetime={n.data.data.toISOString()}>{fmt(n.data.data)}</time>
+        <h3>{n.data.titolo}</h3>{n.data.sommario && <p>{n.data.sommario}</p>}</div>
+      </a></div>))}
+    </div>}
+    <p style="margin-top:1.5rem"><a class="btn" href="/news/">Tutte le notizie</a></p>
+  </div>
+</Base>

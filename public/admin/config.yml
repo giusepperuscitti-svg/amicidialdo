@@ -1,0 +1,28 @@
+backend:
+  name: github
+  repo: AMICIDIALDO-GITHUB/amicidialdo   # <-- account/organizzazione GitHub dell'associazione
+  branch: main
+  base_url: https://sveltia-cms-auth.TUO-ACCOUNT.workers.dev   # <-- URL del Worker di login (vedi README)
+
+locale: it
+media_folder: public/images/news
+public_folder: /images/news
+
+# Solo le news sono modificabili dal pannello: le pagine fisse restano protette.
+collections:
+  - name: news
+    label: News
+    label_singular: Notizia
+    folder: src/content/news
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{titolo}} – {{data}}"
+    sortable_fields: [data, titolo]
+    fields:
+      - { name: titolo, label: Titolo, widget: string }
+      - { name: data, label: Data, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD" }
+      - { name: sommario, label: "Sommario (1-2 frasi, appare nell'elenco)", widget: text, required: false }
+      - { name: immagine, label: "Immagine principale", widget: image, required: false }
+      - { name: bozza, label: "Bozza (non pubblicare ancora)", widget: boolean, default: false }
+      - { name: body, label: Testo, widget: markdown }
